@@ -149,6 +149,16 @@ if [ ! -x "$BUN_BIN" ]; then
     fi
 fi
 
+# Termux sets no locale by default, which makes UTF-8 box-drawing glyphs
+# (logo, prompt arrow, icons, em dash) render as mojibake.
+case "$LC_ALL$LC_CTYPE$LANG" in
+*UTF-8*|*utf8*) ;;
+*)
+    export LANG=en_US.UTF-8
+    export LC_ALL=en_US.UTF-8
+    ;;
+esac
+
 exec "$BUN_BIN" "$XRO_LIB/index.js" "$@"
 `;
 
@@ -186,7 +196,7 @@ Version: ${version}
 Architecture: ${arch}
 Maintainer: ULTRAXAS <contact@ultraxas.com>
 Installed-Size: ${installedSizeKb}
-Depends: bun
+Depends: bun, opentui
 Section: utils
 Priority: optional
 Homepage: https://ultraxas.com
@@ -240,7 +250,7 @@ Version: ${version}
 Architecture: ${arch}
 Maintainer: ULTRAXAS <contact@ultraxas.com>
 Installed-Size: ${installedSizeKb}
-Depends: bun
+Depends: bun, opentui
 Filename: ${relativeFilename}
 Size: ${size}
 MD5sum: ${md5}

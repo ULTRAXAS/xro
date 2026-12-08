@@ -19,7 +19,7 @@
     },
     "apps/cli": {
       "name": "@ultraxas/xro",
-      "version": "1.0.0",
+      "version": "3.0.3",
       "bin": {
         "xro": "./dist/index.js",
       },
@@ -811,6 +811,7 @@
   "patchedDependencies": {
     "ollama-ai-provider-v2@4.0.1": "patches/ollama-ai-provider-v2@4.0.1.patch",
     "@opentui-ui/dialog@0.1.2": "patches/@opentui-ui%2Fdialog@0.1.2.patch",
+    "@opentui/core@0.4.3": "patches/@opentui%2Fcore@0.4.3.patch",
   },
   "overrides": {
     "@opentui/core": "0.4.3",

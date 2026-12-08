@@ -1,0 +1,15 @@
+diff --git a/index-d5xqskty.js b/index-d5xqskty.js
+index b3c986b0ded01ca864ae9547f7b7b85b23934273..43643458b805e433ba7e2cb435dc18a78708e86e 100644
+--- a/index-d5xqskty.js
++++ b/index-d5xqskty.js
+@@ -11817,6 +11817,10 @@ async function resolveNativePackage() {
+     if (process.arch === "arm64")
+       return await import("@opentui/core-darwin-arm64");
+   }
++  if (process.platform === "android") {
++    const path = process.env.OPENTUI_BIONIC_LIB_PATH || (process.env.PREFIX || "/data/data/com.termux/files/usr") + "/lib/libopentui.so";
++    return { default: path };
++  }
+   if (process.platform === "linux") {
+     validateLinuxLibcOverride();
+     if (process.arch === "x64") {
